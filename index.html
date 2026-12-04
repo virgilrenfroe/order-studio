@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142dff"><title>Order Studio — Lesson 03</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage" aria-label="Interactive scene with a robot arm and a row of cards">
+<div id="canvas"></div>
+<header><span class="brand">O/S <i>03</i></span><span>SPATIAL LAB<br>TRANSFORM ORDER</span><button id="panel-toggle" aria-expanded="true" aria-controls="pendant">Controls ↗</button></header>
+<div class="lesson"><span>LESSON 03 / NONCOMMUTATIVITY</span><h1>Order<br>changes<br>everything.</h1><p>Slide, turn, stretch. Change the order<br>and the same arm reaches somewhere new.</p></div>
+<div id="order-labels" aria-hidden="true"></div>
+<div class="scene-footer"><span><b>●</b> LIVE KINEMATICS</span><span>Robot arms and character bones<br>use this same transform hierarchy.</span></div>
+<aside id="pendant" aria-label="Transform teach pendant">
+<div class="panel-heading"><span>TEACH PENDANT / 03</span><button id="close" aria-label="Close controls">−</button></div>
+<div class="controls-scroll">
+<div class="section-top"><h2>Compose a move.</h2><span>01 — 03</span></div>
+<p class="hint">Drag the chips. The rightmost matrix acts first. Use the arrow buttons with a keyboard or touch.</p>
+<div id="chips" aria-label="Matrix product order"></div>
+<div class="apply-line">PRODUCT → <span id="product"></span><br><small id="applied"></small></div>
+<div class="parameters">
+<label>Slide <output id="slide-value"></output><input id="slide" type="range" min="-1.5" max="2" step=".05" aria-label="Translation in x"></label>
+<label>Turn <output id="turn-value"></output><input id="turn" type="range" min="-150" max="150" step="1" aria-label="Rotation in degrees"></label>
+<label>Stretch <output id="stretch-value"></output><input id="stretch" type="range" min=".5" max="1.8" step=".05" aria-label="Scale in x"></label>
+</div>
+<div class="matrix-wrap"><pre id="matrix" aria-label="Composite transformation matrix"></pre><div class="tip">TIP / WORLD POSITION<output id="position"></output></div></div>
+<div class="section-top"><h3>Motion matrices</h3><button id="play">Pause Ⅱ</button></div>
+<div class="switches"><label><input id="wiggle" type="checkbox" checked>Joint wiggle · Rₓ</label><label><input id="breathe" type="checkbox" checked>Breathe · S</label><label><input id="twist" type="checkbox" checked>Twist · R𝓏</label></div>
+<p class="hint">Each joint uses T × R𝓏 × Rₓ (rest bend and wiggle). Breathe changes S, and twist changes R𝓏 in the product above.</p>
+<div class="effects"><label><input id="blink" type="checkbox" checked>Blink chase</label><p>Blink is colour, not a matrix. Light follows the application order from right to left.</p><label><input id="sparks" type="checkbox" checked>Tip sparks</label><p>Sparks are particles, not a matrix. Each order leaves its own colour trail.</p></div>
+<label class="compare"><input id="compare" type="checkbox">Show all three orders</label>
+<p class="hint">Compare three cyclic orders with identical settings. Each chip sequence is a product, read right to left.</p>
+<div class="actions"><button id="shuffle">Shuffle ↗</button><button id="reset">Reset ↺</button><button id="png">Export PNG ↓</button><button id="share">Share link ↗</button></div>
+<p id="status" role="status">Drag the scene to orbit. Scroll or pinch to zoom.</p>
+</div>
+</aside>
+<div id="fallback" role="alert" hidden>The 3D scene could not start. Enable WebGL and allow the three.js module downloads, then reload.</div>
+</main>
+<script type="module">import('./app.js').catch(() => { document.getElementById('fallback').hidden = false; });</script>
+</body></html>
